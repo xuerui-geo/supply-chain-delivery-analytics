@@ -1,0 +1,13 @@
+dimension,value,orders,late_rate,late_rate_standard_class
+customer_segment,Consumer,28478,0.573,0.402
+customer_segment,Corporate,16571,0.571,0.391
+customer_segment,Home Office,9805,0.574,0.402
+market,LATAM,16414,0.569,0.393
+market,Europe,15100,0.575,0.399
+market,Pacific Asia,11473,0.575,0.405
+market,USCA,8178,0.575,0.4
+market,Africa,3689,0.565,0.398
+payment_type,DEBIT,22122,0.572,0.397
+payment_type,TRANSFER,13263,0.572,0.401
+payment_type,PAYMENT,13177,0.577,0.403
+payment_type,CASH,6292,0.566,0.389

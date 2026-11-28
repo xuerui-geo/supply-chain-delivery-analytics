@@ -1,0 +1,14 @@
+mode,actual_days,share_within_mode
+2 First Class,2 days,1.0
+1 Same Day,0 days,0.522
+1 Same Day,1 days,0.478
+3 Second Class,2 days,0.201
+3 Second Class,3 days,0.198
+3 Second Class,4 days,0.202
+3 Second Class,5 days,0.199
+3 Second Class,6 days,0.2
+4 Standard Class,2 days,0.202
+4 Standard Class,3 days,0.2
+4 Standard Class,4 days,0.199
+4 Standard Class,5 days,0.198
+4 Standard Class,6 days,0.2

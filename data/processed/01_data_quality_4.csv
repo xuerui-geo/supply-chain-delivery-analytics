@@ -1,0 +1,5 @@
+delivery_status,order_items,avg_days_late,late_flag_rate,ship_date_matches
+Advance shipping,41592,-1.5,0.0,1.0
+Late delivery,98977,1.62,1.0,1.0
+Shipping canceled,7754,0.57,0.0,1.0
+Shipping on time,32196,0.0,0.0,1.0

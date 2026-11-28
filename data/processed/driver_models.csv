@@ -1,0 +1,4 @@
+model,features,auc_mean,auc_sd
+Shipping mode only,1,0.7408,0.0033
+Everything except shipping mode,8,0.4994,0.0019
+Shipping mode + everything else,9,0.7386,0.003

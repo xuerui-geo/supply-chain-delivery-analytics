@@ -1,0 +1,9 @@
+data/raw/
+.DS_Store
+__pycache__/
+.venv/
+~$*
+# Tableau / Hyper temp files
+hyperd*.log
+*.twbr
+.~*

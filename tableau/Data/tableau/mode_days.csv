@@ -1,0 +1,9 @@
+mode,measure,days
+1 Same Day,1 Promised,0.0
+2 First Class,1 Promised,1.0
+3 Second Class,1 Promised,2.0
+4 Standard Class,1 Promised,4.0
+1 Same Day,2 Actual (avg),0.48
+2 First Class,2 Actual (avg),2.0
+3 Second Class,2 Actual (avg),4.0
+4 Standard Class,2 Actual (avg),4.0

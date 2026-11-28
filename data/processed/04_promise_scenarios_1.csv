@@ -1,0 +1,5 @@
+shipping_mode,current_promise,on_time_now,promise_for_95pct,on_time_if_4_days,on_time_if_5_days
+Same Day,0,0.522,1,1.0,1.0
+First Class,1,0.0,2,1.0,1.0
+Second Class,2,0.201,6,0.6,0.8
+Standard Class,4,0.601,6,0.601,0.8
