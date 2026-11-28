@@ -1,0 +1,9 @@
+mode,series,on_time,order
+Same Day,Now,0.5220910623946037,1
+First Class,Now,0.0,2
+Second Class,Now,0.2005808506651677,3
+Standard Class,Now,0.6013822078791938,4
+Same Day,Realistic,1.0,1
+First Class,Realistic,1.0,2
+Second Class,Realistic,0.6001498969458497,3
+Standard Class,Realistic,1.0,4

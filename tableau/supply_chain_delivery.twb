@@ -1,11 +1,150 @@
 <?xml version='1.0' encoding='utf-8' ?>
 
-<workbook original-version='18.1' source-build='2023.1.0 (20231.23.0310.1045)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+<workbook original-version='18.1' source-build='2023.1.0 (20231.23.0310.1045)' source-platform='mac' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
   <preferences>
     <preference name='ui.encoding.shelf.height' value='24' />
     <preference name='ui.shelf.height' value='26' />
   </preferences>
+  <style>
+    <style-rule element='all'>
+      <format attr='font-family' value='Tableau Book' />
+    </style-rule>
+  </style>
   <datasources>
+    <datasource caption='Late Rate by Mode' inline='true' name='federated.late' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='mode_late.csv' name='textscan.late'>
+            <connection class='textscan' directory='Data/tableau' filename='mode_late.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.late' name='mode_late.csv' table='[mode_late#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+              <column datatype='string' name='mode' ordinal='0' />
+              <column datatype='integer' name='order' ordinal='1' />
+              <column datatype='real' name='late_rate' ordinal='2' />
+              <column datatype='string' name='status' ordinal='3' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>mode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[mode]</local-name>
+            <parent-name>[mode_late.csv]</parent-name>
+            <remote-alias>mode</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>order</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[order]</local-name>
+            <parent-name>[mode_late.csv]</parent-name>
+            <remote-alias>order</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>late_rate</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[late_rate]</local-name>
+            <parent-name>[mode_late.csv]</parent-name>
+            <remote-alias>late_rate</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>status</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[status]</local-name>
+            <parent-name>[mode_late.csv]</parent-name>
+            <remote-alias>status</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Shipping mode' datatype='string' name='[mode]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[order]' role='measure' type='quantitative' />
+      <column caption='Late rate' datatype='real' default-format='p0%' name='[late_rate]' role='measure' type='quantitative' />
+      <column datatype='string' name='[status]' role='dimension' type='nominal' />
+      <column-instance column='[status]' derivation='None' name='[none:status:nk]' pivot='key' type='nominal' />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='Data/Extracts/mode_late.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='11/28/2026 08:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh increment-key='' incremental-updates='false' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>mode</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[mode]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>mode</remote-alias>
+              <ordinal>0</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>order</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[order]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>order</remote-alias>
+              <ordinal>1</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>late_rate</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[late_rate]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>late_rate</remote-alias>
+              <ordinal>2</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>status</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[status]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>status</remote-alias>
+              <ordinal>3</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+        <encoding attr='color' field='[none:status:nk]' type='palette'>
+          <map to='#e34948'>
+            <bucket>&quot;Broken promise&quot;</bucket>
+          </map>
+          <map to='#b4b2a9'>
+            <bucket>&quot;Other&quot;</bucket>
+          </map>
+        </encoding>
+        </style-rule>
+      </style>
+    </datasource>
     <datasource caption='Promised vs Actual Days' inline='true' name='federated.days' version='18.1'>
       <connection class='federated'>
         <named-connections>
@@ -16,8 +155,9 @@
         <relation connection='textscan.days' name='mode_days.csv' table='[mode_days#csv]' type='table'>
           <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
               <column datatype='string' name='mode' ordinal='0' />
-              <column datatype='string' name='measure' ordinal='1' />
-              <column datatype='real' name='days' ordinal='2' />
+              <column datatype='integer' name='order' ordinal='1' />
+              <column datatype='string' name='series' ordinal='2' />
+              <column datatype='real' name='days' ordinal='3' />
           </columns>
         </relation>
         <metadata-records>
@@ -33,12 +173,23 @@
             <contains-null>true</contains-null>
           </metadata-record>
           <metadata-record class='column'>
-            <remote-name>measure</remote-name>
-            <remote-type>129</remote-type>
-            <local-name>[measure]</local-name>
+            <remote-name>order</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[order]</local-name>
             <parent-name>[mode_days.csv]</parent-name>
-            <remote-alias>measure</remote-alias>
+            <remote-alias>order</remote-alias>
             <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>series</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[series]</local-name>
+            <parent-name>[mode_days.csv]</parent-name>
+            <remote-alias>series</remote-alias>
+            <ordinal>2</ordinal>
             <local-type>string</local-type>
             <aggregation>Count</aggregation>
             <contains-null>true</contains-null>
@@ -49,7 +200,7 @@
             <local-name>[days]</local-name>
             <parent-name>[mode_days.csv]</parent-name>
             <remote-alias>days</remote-alias>
-            <ordinal>2</ordinal>
+            <ordinal>3</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -57,11 +208,13 @@
         </metadata-records>
       </connection>
       <aliases enabled='yes' />
-      <column datatype='string' caption='Shipping mode' name='[mode]' role='dimension' type='nominal' />
-      <column datatype='string' caption='Measure' name='[measure]' role='dimension' type='nominal' />
-      <column datatype='real' default-format='n0.0' caption='Days' name='[days]' role='measure' type='quantitative' />
+      <column caption='Shipping mode' datatype='string' name='[mode]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[order]' role='measure' type='quantitative' />
+      <column caption='Series' datatype='string' name='[series]' role='dimension' type='nominal' />
+      <column caption='Days' datatype='real' default-format='n0.0' name='[days]' role='measure' type='quantitative' />
+      <column-instance column='[series]' derivation='None' name='[none:series:nk]' pivot='key' type='nominal' />
       <extract count='-1' enabled='true' units='records'>
-        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='Data/Extracts/mode_days.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='11/19/2026 08:00:00 PM' username='tableau_internal_user'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='Data/Extracts/mode_days.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='11/28/2026 08:00:00 PM' username='tableau_internal_user'>
           <relation name='Extract' table='[Extract].[Extract]' type='table' />
           <refresh increment-key='' incremental-updates='false' />
           <metadata-records>
@@ -77,12 +230,23 @@
               <contains-null>true</contains-null>
             </metadata-record>
             <metadata-record class='column'>
-              <remote-name>measure</remote-name>
-              <remote-type>129</remote-type>
-              <local-name>[measure]</local-name>
+              <remote-name>order</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[order]</local-name>
               <parent-name>[Extract]</parent-name>
-              <remote-alias>measure</remote-alias>
+              <remote-alias>order</remote-alias>
               <ordinal>1</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>series</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[series]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>series</remote-alias>
+              <ordinal>2</ordinal>
               <local-type>string</local-type>
               <aggregation>Count</aggregation>
               <contains-null>true</contains-null>
@@ -93,269 +257,27 @@
               <local-name>[days]</local-name>
               <parent-name>[Extract]</parent-name>
               <remote-alias>days</remote-alias>
-              <ordinal>2</ordinal>
-              <local-type>real</local-type>
-              <aggregation>Sum</aggregation>
-              <contains-null>true</contains-null>
-            </metadata-record>
-          </metadata-records>
-        </connection>
-      </extract>
-      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
-    <style>
-      <style-rule element='mark'>
-        <encoding attr='color' field='[none:measure:nk]' type='palette'>
-          <map to='#b9b9b9'>
-            <bucket>&quot;1 Promised&quot;</bucket>
-          </map>
-          <map to='#1f4e79'>
-            <bucket>&quot;2 Actual (avg)&quot;</bucket>
-          </map>
-        </encoding>
-      </style-rule>
-    </style>
-    </datasource>
-    <datasource caption='Mode Summary' inline='true' name='federated.mode' version='18.1'>
-      <connection class='federated'>
-        <named-connections>
-          <named-connection caption='mode_summary.csv' name='textscan.mode'>
-            <connection class='textscan' directory='Data/tableau' filename='mode_summary.csv' password='' server='' />
-          </named-connection>
-        </named-connections>
-        <relation connection='textscan.mode' name='mode_summary.csv' table='[mode_summary#csv]' type='table'>
-          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
-              <column datatype='string' name='mode' ordinal='0' />
-              <column datatype='integer' name='orders' ordinal='1' />
-              <column datatype='integer' name='promised_days' ordinal='2' />
-              <column datatype='real' name='avg_actual_days' ordinal='3' />
-              <column datatype='real' name='late_rate' ordinal='4' />
-          </columns>
-        </relation>
-        <metadata-records>
-          <metadata-record class='column'>
-            <remote-name>mode</remote-name>
-            <remote-type>129</remote-type>
-            <local-name>[mode]</local-name>
-            <parent-name>[mode_summary.csv]</parent-name>
-            <remote-alias>mode</remote-alias>
-            <ordinal>0</ordinal>
-            <local-type>string</local-type>
-            <aggregation>Count</aggregation>
-            <contains-null>true</contains-null>
-          </metadata-record>
-          <metadata-record class='column'>
-            <remote-name>orders</remote-name>
-            <remote-type>20</remote-type>
-            <local-name>[orders]</local-name>
-            <parent-name>[mode_summary.csv]</parent-name>
-            <remote-alias>orders</remote-alias>
-            <ordinal>1</ordinal>
-            <local-type>integer</local-type>
-            <aggregation>Sum</aggregation>
-            <contains-null>true</contains-null>
-          </metadata-record>
-          <metadata-record class='column'>
-            <remote-name>promised_days</remote-name>
-            <remote-type>20</remote-type>
-            <local-name>[promised_days]</local-name>
-            <parent-name>[mode_summary.csv]</parent-name>
-            <remote-alias>promised_days</remote-alias>
-            <ordinal>2</ordinal>
-            <local-type>integer</local-type>
-            <aggregation>Sum</aggregation>
-            <contains-null>true</contains-null>
-          </metadata-record>
-          <metadata-record class='column'>
-            <remote-name>avg_actual_days</remote-name>
-            <remote-type>5</remote-type>
-            <local-name>[avg_actual_days]</local-name>
-            <parent-name>[mode_summary.csv]</parent-name>
-            <remote-alias>avg_actual_days</remote-alias>
-            <ordinal>3</ordinal>
-            <local-type>real</local-type>
-            <aggregation>Sum</aggregation>
-            <contains-null>true</contains-null>
-          </metadata-record>
-          <metadata-record class='column'>
-            <remote-name>late_rate</remote-name>
-            <remote-type>5</remote-type>
-            <local-name>[late_rate]</local-name>
-            <parent-name>[mode_summary.csv]</parent-name>
-            <remote-alias>late_rate</remote-alias>
-            <ordinal>4</ordinal>
-            <local-type>real</local-type>
-            <aggregation>Sum</aggregation>
-            <contains-null>true</contains-null>
-          </metadata-record>
-        </metadata-records>
-      </connection>
-      <aliases enabled='yes' />
-      <column datatype='string' caption='Shipping mode' name='[mode]' role='dimension' type='nominal' />
-      <column datatype='integer' name='[orders]' role='measure' type='quantitative' />
-      <column datatype='integer' name='[promised_days]' role='measure' type='quantitative' />
-      <column datatype='real' name='[avg_actual_days]' role='measure' type='quantitative' />
-      <column datatype='real' default-format='p0%' caption='Late rate' name='[late_rate]' role='measure' type='quantitative' />
-      <extract count='-1' enabled='true' units='records'>
-        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='Data/Extracts/mode_summary.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='11/19/2026 08:00:00 PM' username='tableau_internal_user'>
-          <relation name='Extract' table='[Extract].[Extract]' type='table' />
-          <refresh increment-key='' incremental-updates='false' />
-          <metadata-records>
-            <metadata-record class='column'>
-              <remote-name>mode</remote-name>
-              <remote-type>129</remote-type>
-              <local-name>[mode]</local-name>
-              <parent-name>[Extract]</parent-name>
-              <remote-alias>mode</remote-alias>
-              <ordinal>0</ordinal>
-              <local-type>string</local-type>
-              <aggregation>Count</aggregation>
-              <contains-null>true</contains-null>
-            </metadata-record>
-            <metadata-record class='column'>
-              <remote-name>orders</remote-name>
-              <remote-type>20</remote-type>
-              <local-name>[orders]</local-name>
-              <parent-name>[Extract]</parent-name>
-              <remote-alias>orders</remote-alias>
-              <ordinal>1</ordinal>
-              <local-type>integer</local-type>
-              <aggregation>Sum</aggregation>
-              <contains-null>true</contains-null>
-            </metadata-record>
-            <metadata-record class='column'>
-              <remote-name>promised_days</remote-name>
-              <remote-type>20</remote-type>
-              <local-name>[promised_days]</local-name>
-              <parent-name>[Extract]</parent-name>
-              <remote-alias>promised_days</remote-alias>
-              <ordinal>2</ordinal>
-              <local-type>integer</local-type>
-              <aggregation>Sum</aggregation>
-              <contains-null>true</contains-null>
-            </metadata-record>
-            <metadata-record class='column'>
-              <remote-name>avg_actual_days</remote-name>
-              <remote-type>5</remote-type>
-              <local-name>[avg_actual_days]</local-name>
-              <parent-name>[Extract]</parent-name>
-              <remote-alias>avg_actual_days</remote-alias>
               <ordinal>3</ordinal>
               <local-type>real</local-type>
               <aggregation>Sum</aggregation>
               <contains-null>true</contains-null>
             </metadata-record>
-            <metadata-record class='column'>
-              <remote-name>late_rate</remote-name>
-              <remote-type>5</remote-type>
-              <local-name>[late_rate]</local-name>
-              <parent-name>[Extract]</parent-name>
-              <remote-alias>late_rate</remote-alias>
-              <ordinal>4</ordinal>
-              <local-type>real</local-type>
-              <aggregation>Sum</aggregation>
-              <contains-null>true</contains-null>
-            </metadata-record>
           </metadata-records>
         </connection>
       </extract>
       <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
-    </datasource>
-    <datasource caption='Actual Days Distribution' inline='true' name='federated.dist' version='18.1'>
-      <connection class='federated'>
-        <named-connections>
-          <named-connection caption='actual_days_distribution.csv' name='textscan.dist'>
-            <connection class='textscan' directory='Data/tableau' filename='actual_days_distribution.csv' password='' server='' />
-          </named-connection>
-        </named-connections>
-        <relation connection='textscan.dist' name='actual_days_distribution.csv' table='[actual_days_distribution#csv]' type='table'>
-          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
-              <column datatype='string' name='mode' ordinal='0' />
-              <column datatype='string' name='actual_days' ordinal='1' />
-              <column datatype='real' name='share_within_mode' ordinal='2' />
-          </columns>
-        </relation>
-        <metadata-records>
-          <metadata-record class='column'>
-            <remote-name>mode</remote-name>
-            <remote-type>129</remote-type>
-            <local-name>[mode]</local-name>
-            <parent-name>[actual_days_distribution.csv]</parent-name>
-            <remote-alias>mode</remote-alias>
-            <ordinal>0</ordinal>
-            <local-type>string</local-type>
-            <aggregation>Count</aggregation>
-            <contains-null>true</contains-null>
-          </metadata-record>
-          <metadata-record class='column'>
-            <remote-name>actual_days</remote-name>
-            <remote-type>129</remote-type>
-            <local-name>[actual_days]</local-name>
-            <parent-name>[actual_days_distribution.csv]</parent-name>
-            <remote-alias>actual_days</remote-alias>
-            <ordinal>1</ordinal>
-            <local-type>string</local-type>
-            <aggregation>Count</aggregation>
-            <contains-null>true</contains-null>
-          </metadata-record>
-          <metadata-record class='column'>
-            <remote-name>share_within_mode</remote-name>
-            <remote-type>5</remote-type>
-            <local-name>[share_within_mode]</local-name>
-            <parent-name>[actual_days_distribution.csv]</parent-name>
-            <remote-alias>share_within_mode</remote-alias>
-            <ordinal>2</ordinal>
-            <local-type>real</local-type>
-            <aggregation>Sum</aggregation>
-            <contains-null>true</contains-null>
-          </metadata-record>
-        </metadata-records>
-      </connection>
-      <aliases enabled='yes' />
-      <column datatype='string' caption='Shipping mode' name='[mode]' role='dimension' type='nominal' />
-      <column datatype='string' caption='Actual days' name='[actual_days]' role='dimension' type='nominal' />
-      <column datatype='real' default-format='p0%' caption='Share of orders' name='[share_within_mode]' role='measure' type='quantitative' />
-      <extract count='-1' enabled='true' units='records'>
-        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='Data/Extracts/actual_days_distribution.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='11/19/2026 08:00:00 PM' username='tableau_internal_user'>
-          <relation name='Extract' table='[Extract].[Extract]' type='table' />
-          <refresh increment-key='' incremental-updates='false' />
-          <metadata-records>
-            <metadata-record class='column'>
-              <remote-name>mode</remote-name>
-              <remote-type>129</remote-type>
-              <local-name>[mode]</local-name>
-              <parent-name>[Extract]</parent-name>
-              <remote-alias>mode</remote-alias>
-              <ordinal>0</ordinal>
-              <local-type>string</local-type>
-              <aggregation>Count</aggregation>
-              <contains-null>true</contains-null>
-            </metadata-record>
-            <metadata-record class='column'>
-              <remote-name>actual_days</remote-name>
-              <remote-type>129</remote-type>
-              <local-name>[actual_days]</local-name>
-              <parent-name>[Extract]</parent-name>
-              <remote-alias>actual_days</remote-alias>
-              <ordinal>1</ordinal>
-              <local-type>string</local-type>
-              <aggregation>Count</aggregation>
-              <contains-null>true</contains-null>
-            </metadata-record>
-            <metadata-record class='column'>
-              <remote-name>share_within_mode</remote-name>
-              <remote-type>5</remote-type>
-              <local-name>[share_within_mode]</local-name>
-              <parent-name>[Extract]</parent-name>
-              <remote-alias>share_within_mode</remote-alias>
-              <ordinal>2</ordinal>
-              <local-type>real</local-type>
-              <aggregation>Sum</aggregation>
-              <contains-null>true</contains-null>
-            </metadata-record>
-          </metadata-records>
-        </connection>
-      </extract>
-      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+        <encoding attr='color' field='[none:series:nk]' type='palette'>
+          <map to='#b4b2a9'>
+            <bucket>&quot;Promised&quot;</bucket>
+          </map>
+          <map to='#2a78d6'>
+            <bucket>&quot;Took (avg)&quot;</bucket>
+          </map>
+        </encoding>
+        </style-rule>
+      </style>
     </datasource>
     <datasource caption='Late Rate by Market' inline='true' name='federated.mkt' version='18.1'>
       <connection class='federated'>
@@ -367,8 +289,7 @@
         <relation connection='textscan.mkt' name='late_by_market.csv' table='[late_by_market#csv]' type='table'>
           <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
               <column datatype='string' name='market' ordinal='0' />
-              <column datatype='integer' name='orders' ordinal='1' />
-              <column datatype='real' name='late_rate' ordinal='2' />
+              <column datatype='real' name='late_rate' ordinal='1' />
           </columns>
         </relation>
         <metadata-records>
@@ -384,23 +305,12 @@
             <contains-null>true</contains-null>
           </metadata-record>
           <metadata-record class='column'>
-            <remote-name>orders</remote-name>
-            <remote-type>20</remote-type>
-            <local-name>[orders]</local-name>
-            <parent-name>[late_by_market.csv]</parent-name>
-            <remote-alias>orders</remote-alias>
-            <ordinal>1</ordinal>
-            <local-type>integer</local-type>
-            <aggregation>Sum</aggregation>
-            <contains-null>true</contains-null>
-          </metadata-record>
-          <metadata-record class='column'>
             <remote-name>late_rate</remote-name>
             <remote-type>5</remote-type>
             <local-name>[late_rate]</local-name>
             <parent-name>[late_by_market.csv]</parent-name>
             <remote-alias>late_rate</remote-alias>
-            <ordinal>2</ordinal>
+            <ordinal>1</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -408,11 +318,11 @@
         </metadata-records>
       </connection>
       <aliases enabled='yes' />
-      <column datatype='string' caption='Market' name='[market]' role='dimension' type='nominal' />
-      <column datatype='integer' name='[orders]' role='measure' type='quantitative' />
-      <column datatype='real' default-format='p0.0%' caption='Late rate' name='[late_rate]' role='measure' type='quantitative' />
+      <column caption='Market' datatype='string' name='[market]' role='dimension' type='nominal' />
+      <column caption='Late rate' datatype='real' default-format='p0%' name='[late_rate]' role='measure' type='quantitative' />
+
       <extract count='-1' enabled='true' units='records'>
-        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='Data/Extracts/late_by_market.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='11/19/2026 08:00:00 PM' username='tableau_internal_user'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='Data/Extracts/late_by_market.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='11/28/2026 08:00:00 PM' username='tableau_internal_user'>
           <relation name='Extract' table='[Extract].[Extract]' type='table' />
           <refresh increment-key='' incremental-updates='false' />
           <metadata-records>
@@ -428,23 +338,12 @@
               <contains-null>true</contains-null>
             </metadata-record>
             <metadata-record class='column'>
-              <remote-name>orders</remote-name>
-              <remote-type>20</remote-type>
-              <local-name>[orders]</local-name>
-              <parent-name>[Extract]</parent-name>
-              <remote-alias>orders</remote-alias>
-              <ordinal>1</ordinal>
-              <local-type>integer</local-type>
-              <aggregation>Sum</aggregation>
-              <contains-null>true</contains-null>
-            </metadata-record>
-            <metadata-record class='column'>
               <remote-name>late_rate</remote-name>
               <remote-type>5</remote-type>
               <local-name>[late_rate]</local-name>
               <parent-name>[Extract]</parent-name>
               <remote-alias>late_rate</remote-alias>
-              <ordinal>2</ordinal>
+              <ordinal>1</ordinal>
               <local-type>real</local-type>
               <aggregation>Sum</aggregation>
               <contains-null>true</contains-null>
@@ -464,8 +363,7 @@
         <relation connection='textscan.month' name='late_by_month.csv' table='[late_by_month#csv]' type='table'>
           <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
               <column datatype='date' name='date' ordinal='0' />
-              <column datatype='integer' name='orders' ordinal='1' />
-              <column datatype='real' name='late_rate' ordinal='2' />
+              <column datatype='real' name='late_rate' ordinal='1' />
           </columns>
         </relation>
         <metadata-records>
@@ -481,23 +379,12 @@
             <contains-null>true</contains-null>
           </metadata-record>
           <metadata-record class='column'>
-            <remote-name>orders</remote-name>
-            <remote-type>20</remote-type>
-            <local-name>[orders]</local-name>
-            <parent-name>[late_by_month.csv]</parent-name>
-            <remote-alias>orders</remote-alias>
-            <ordinal>1</ordinal>
-            <local-type>integer</local-type>
-            <aggregation>Sum</aggregation>
-            <contains-null>true</contains-null>
-          </metadata-record>
-          <metadata-record class='column'>
             <remote-name>late_rate</remote-name>
             <remote-type>5</remote-type>
             <local-name>[late_rate]</local-name>
             <parent-name>[late_by_month.csv]</parent-name>
             <remote-alias>late_rate</remote-alias>
-            <ordinal>2</ordinal>
+            <ordinal>1</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -505,11 +392,11 @@
         </metadata-records>
       </connection>
       <aliases enabled='yes' />
-      <column datatype='date' caption='Month' name='[date]' role='dimension' type='ordinal' />
-      <column datatype='integer' name='[orders]' role='measure' type='quantitative' />
-      <column datatype='real' default-format='p0%' caption='Late rate' name='[late_rate]' role='measure' type='quantitative' />
+      <column caption='Order month' datatype='date' name='[date]' role='dimension' type='ordinal' />
+      <column caption='Late rate' datatype='real' default-format='p0%' name='[late_rate]' role='measure' type='quantitative' />
+
       <extract count='-1' enabled='true' units='records'>
-        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='Data/Extracts/late_by_month.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='11/19/2026 08:00:00 PM' username='tableau_internal_user'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='Data/Extracts/late_by_month.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='11/28/2026 08:00:00 PM' username='tableau_internal_user'>
           <relation name='Extract' table='[Extract].[Extract]' type='table' />
           <refresh increment-key='' incremental-updates='false' />
           <metadata-records>
@@ -525,23 +412,12 @@
               <contains-null>true</contains-null>
             </metadata-record>
             <metadata-record class='column'>
-              <remote-name>orders</remote-name>
-              <remote-type>20</remote-type>
-              <local-name>[orders]</local-name>
-              <parent-name>[Extract]</parent-name>
-              <remote-alias>orders</remote-alias>
-              <ordinal>1</ordinal>
-              <local-type>integer</local-type>
-              <aggregation>Sum</aggregation>
-              <contains-null>true</contains-null>
-            </metadata-record>
-            <metadata-record class='column'>
               <remote-name>late_rate</remote-name>
               <remote-type>5</remote-type>
               <local-name>[late_rate]</local-name>
               <parent-name>[Extract]</parent-name>
               <remote-alias>late_rate</remote-alias>
-              <ordinal>2</ordinal>
+              <ordinal>1</ordinal>
               <local-type>real</local-type>
               <aggregation>Sum</aggregation>
               <contains-null>true</contains-null>
@@ -550,6 +426,140 @@
         </connection>
       </extract>
       <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+    </datasource>
+    <datasource caption='Second vs Standard' inline='true' name='federated.dist' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='second_vs_standard.csv' name='textscan.dist'>
+            <connection class='textscan' directory='Data/tableau' filename='second_vs_standard.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.dist' name='second_vs_standard.csv' table='[second_vs_standard#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+              <column datatype='string' name='mode' ordinal='0' />
+              <column datatype='string' name='days' ordinal='1' />
+              <column datatype='integer' name='order' ordinal='2' />
+              <column datatype='real' name='share_within_mode' ordinal='3' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>mode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[mode]</local-name>
+            <parent-name>[second_vs_standard.csv]</parent-name>
+            <remote-alias>mode</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>days</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[days]</local-name>
+            <parent-name>[second_vs_standard.csv]</parent-name>
+            <remote-alias>days</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>order</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[order]</local-name>
+            <parent-name>[second_vs_standard.csv]</parent-name>
+            <remote-alias>order</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>share_within_mode</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[share_within_mode]</local-name>
+            <parent-name>[second_vs_standard.csv]</parent-name>
+            <remote-alias>share_within_mode</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Mode' datatype='string' name='[mode]' role='dimension' type='nominal' />
+      <column caption='Actual delivery days' datatype='string' name='[days]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[order]' role='measure' type='quantitative' />
+      <column caption='Share of orders' datatype='real' default-format='p0%' name='[share_within_mode]' role='measure' type='quantitative' />
+      <column-instance column='[mode]' derivation='None' name='[none:mode:nk]' pivot='key' type='nominal' />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='Data/Extracts/second_vs_standard.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='11/28/2026 08:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh increment-key='' incremental-updates='false' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>mode</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[mode]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>mode</remote-alias>
+              <ordinal>0</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>days</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[days]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>days</remote-alias>
+              <ordinal>1</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>order</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[order]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>order</remote-alias>
+              <ordinal>2</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>share_within_mode</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[share_within_mode]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>share_within_mode</remote-alias>
+              <ordinal>3</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+        <encoding attr='color' field='[none:mode:nk]' type='palette'>
+          <map to='#eb6834'>
+            <bucket>&quot;Second Class&quot;</bucket>
+          </map>
+          <map to='#2a78d6'>
+            <bucket>&quot;Standard Class&quot;</bucket>
+          </map>
+        </encoding>
+        </style-rule>
+      </style>
     </datasource>
     <datasource caption='Promise Curve' inline='true' name='federated.promise' version='18.1'>
       <connection class='federated'>
@@ -561,8 +571,9 @@
         <relation connection='textscan.promise' name='promise_curve.csv' table='[promise_curve#csv]' type='table'>
           <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
               <column datatype='string' name='mode' ordinal='0' />
-              <column datatype='string' name='promise' ordinal='1' />
-              <column datatype='real' name='on_time_rate' ordinal='2' />
+              <column datatype='integer' name='promise' ordinal='1' />
+              <column datatype='integer' name='order' ordinal='2' />
+              <column datatype='real' name='on_time_rate' ordinal='3' />
           </columns>
         </relation>
         <metadata-records>
@@ -579,13 +590,24 @@
           </metadata-record>
           <metadata-record class='column'>
             <remote-name>promise</remote-name>
-            <remote-type>129</remote-type>
+            <remote-type>20</remote-type>
             <local-name>[promise]</local-name>
             <parent-name>[promise_curve.csv]</parent-name>
             <remote-alias>promise</remote-alias>
             <ordinal>1</ordinal>
-            <local-type>string</local-type>
-            <aggregation>Count</aggregation>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>order</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[order]</local-name>
+            <parent-name>[promise_curve.csv]</parent-name>
+            <remote-alias>order</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
           </metadata-record>
           <metadata-record class='column'>
@@ -594,7 +616,7 @@
             <local-name>[on_time_rate]</local-name>
             <parent-name>[promise_curve.csv]</parent-name>
             <remote-alias>on_time_rate</remote-alias>
-            <ordinal>2</ordinal>
+            <ordinal>3</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -602,11 +624,13 @@
         </metadata-records>
       </connection>
       <aliases enabled='yes' />
-      <column datatype='string' caption='Shipping mode' name='[mode]' role='dimension' type='nominal' />
-      <column datatype='string' caption='Promise' name='[promise]' role='dimension' type='nominal' />
-      <column datatype='real' default-format='p0%' caption='On-time rate' name='[on_time_rate]' role='measure' type='quantitative' />
+      <column caption='Mode' datatype='string' name='[mode]' role='dimension' type='nominal' />
+      <column caption='Promised days' datatype='integer' name='[promise]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[order]' role='measure' type='quantitative' />
+      <column caption='On-time rate' datatype='real' default-format='p0%' name='[on_time_rate]' role='measure' type='quantitative' />
+      <column-instance column='[mode]' derivation='None' name='[none:mode:nk]' pivot='key' type='nominal' />
       <extract count='-1' enabled='true' units='records'>
-        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='Data/Extracts/promise_curve.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='11/19/2026 08:00:00 PM' username='tableau_internal_user'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='Data/Extracts/promise_curve.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='11/28/2026 08:00:00 PM' username='tableau_internal_user'>
           <relation name='Extract' table='[Extract].[Extract]' type='table' />
           <refresh increment-key='' incremental-updates='false' />
           <metadata-records>
@@ -623,13 +647,24 @@
             </metadata-record>
             <metadata-record class='column'>
               <remote-name>promise</remote-name>
-              <remote-type>129</remote-type>
+              <remote-type>20</remote-type>
               <local-name>[promise]</local-name>
               <parent-name>[Extract]</parent-name>
               <remote-alias>promise</remote-alias>
               <ordinal>1</ordinal>
-              <local-type>string</local-type>
-              <aggregation>Count</aggregation>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>order</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[order]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>order</remote-alias>
+              <ordinal>2</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
               <contains-null>true</contains-null>
             </metadata-record>
             <metadata-record class='column'>
@@ -638,7 +673,7 @@
               <local-name>[on_time_rate]</local-name>
               <parent-name>[Extract]</parent-name>
               <remote-alias>on_time_rate</remote-alias>
-              <ordinal>2</ordinal>
+              <ordinal>3</ordinal>
               <local-type>real</local-type>
               <aggregation>Sum</aggregation>
               <contains-null>true</contains-null>
@@ -647,6 +682,158 @@
         </connection>
       </extract>
       <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+        <encoding attr='color' field='[none:mode:nk]' type='palette'>
+          <map to='#1baf7a'>
+            <bucket>&quot;Same Day&quot;</bucket>
+          </map>
+          <map to='#6250d6'>
+            <bucket>&quot;First Class&quot;</bucket>
+          </map>
+          <map to='#eb6834'>
+            <bucket>&quot;Second Class&quot;</bucket>
+          </map>
+          <map to='#2a78d6'>
+            <bucket>&quot;Standard Class&quot;</bucket>
+          </map>
+        </encoding>
+        </style-rule>
+      </style>
+    </datasource>
+    <datasource caption='Current vs Planned' inline='true' name='federated.plan' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='current_vs_planned.csv' name='textscan.plan'>
+            <connection class='textscan' directory='Data/tableau' filename='current_vs_planned.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.plan' name='current_vs_planned.csv' table='[current_vs_planned#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+              <column datatype='string' name='mode' ordinal='0' />
+              <column datatype='string' name='series' ordinal='1' />
+              <column datatype='real' name='on_time' ordinal='2' />
+              <column datatype='integer' name='order' ordinal='3' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>mode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[mode]</local-name>
+            <parent-name>[current_vs_planned.csv]</parent-name>
+            <remote-alias>mode</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>series</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[series]</local-name>
+            <parent-name>[current_vs_planned.csv]</parent-name>
+            <remote-alias>series</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>on_time</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[on_time]</local-name>
+            <parent-name>[current_vs_planned.csv]</parent-name>
+            <remote-alias>on_time</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>order</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[order]</local-name>
+            <parent-name>[current_vs_planned.csv]</parent-name>
+            <remote-alias>order</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Shipping mode' datatype='string' name='[mode]' role='dimension' type='nominal' />
+      <column caption='Promise' datatype='string' name='[series]' role='dimension' type='nominal' />
+      <column caption='On-time rate' datatype='real' default-format='p0%' name='[on_time]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[order]' role='measure' type='quantitative' />
+      <column-instance column='[series]' derivation='None' name='[none:series:nk]' pivot='key' type='nominal' />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='Data/Extracts/current_vs_planned.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='11/28/2026 08:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh increment-key='' incremental-updates='false' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>mode</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[mode]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>mode</remote-alias>
+              <ordinal>0</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>series</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[series]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>series</remote-alias>
+              <ordinal>1</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>on_time</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[on_time]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>on_time</remote-alias>
+              <ordinal>2</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>order</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[order]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>order</remote-alias>
+              <ordinal>3</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+        <encoding attr='color' field='[none:series:nk]' type='palette'>
+          <map to='#b4b2a9'>
+            <bucket>&quot;Now&quot;</bucket>
+          </map>
+          <map to='#2a78d6'>
+            <bucket>&quot;Realistic&quot;</bucket>
+          </map>
+        </encoding>
+        </style-rule>
+      </style>
     </datasource>
     <datasource caption='ABC Summary' inline='true' name='federated.abc' version='18.1'>
       <connection class='federated'>
@@ -658,7 +845,7 @@
         <relation connection='textscan.abc' name='abc_summary.csv' table='[abc_summary#csv]' type='table'>
           <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
               <column datatype='string' name='label' ordinal='0' />
-              <column datatype='integer' name='products' ordinal='1' />
+              <column datatype='string' name='abc_class' ordinal='1' />
               <column datatype='real' name='share_of_sales' ordinal='2' />
           </columns>
         </relation>
@@ -675,14 +862,14 @@
             <contains-null>true</contains-null>
           </metadata-record>
           <metadata-record class='column'>
-            <remote-name>products</remote-name>
-            <remote-type>20</remote-type>
-            <local-name>[products]</local-name>
+            <remote-name>abc_class</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[abc_class]</local-name>
             <parent-name>[abc_summary.csv]</parent-name>
-            <remote-alias>products</remote-alias>
+            <remote-alias>abc_class</remote-alias>
             <ordinal>1</ordinal>
-            <local-type>integer</local-type>
-            <aggregation>Sum</aggregation>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
             <contains-null>true</contains-null>
           </metadata-record>
           <metadata-record class='column'>
@@ -699,11 +886,12 @@
         </metadata-records>
       </connection>
       <aliases enabled='yes' />
-      <column datatype='string' caption='Class' name='[label]' role='dimension' type='nominal' />
-      <column datatype='integer' name='[products]' role='measure' type='quantitative' />
-      <column datatype='real' default-format='p0%' caption='Share of sales' name='[share_of_sales]' role='measure' type='quantitative' />
+      <column caption='Class' datatype='string' name='[label]' role='dimension' type='nominal' />
+      <column datatype='string' name='[abc_class]' role='dimension' type='nominal' />
+      <column caption='Share of sales' datatype='real' default-format='p0%' name='[share_of_sales]' role='measure' type='quantitative' />
+      <column-instance column='[abc_class]' derivation='None' name='[none:abc_class:nk]' pivot='key' type='nominal' />
       <extract count='-1' enabled='true' units='records'>
-        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='Data/Extracts/abc_summary.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='11/19/2026 08:00:00 PM' username='tableau_internal_user'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='Data/Extracts/abc_summary.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='11/28/2026 08:00:00 PM' username='tableau_internal_user'>
           <relation name='Extract' table='[Extract].[Extract]' type='table' />
           <refresh increment-key='' incremental-updates='false' />
           <metadata-records>
@@ -719,14 +907,14 @@
               <contains-null>true</contains-null>
             </metadata-record>
             <metadata-record class='column'>
-              <remote-name>products</remote-name>
-              <remote-type>20</remote-type>
-              <local-name>[products]</local-name>
+              <remote-name>abc_class</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[abc_class]</local-name>
               <parent-name>[Extract]</parent-name>
-              <remote-alias>products</remote-alias>
+              <remote-alias>abc_class</remote-alias>
               <ordinal>1</ordinal>
-              <local-type>integer</local-type>
-              <aggregation>Sum</aggregation>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
               <contains-null>true</contains-null>
             </metadata-record>
             <metadata-record class='column'>
@@ -744,31 +932,64 @@
         </connection>
       </extract>
       <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.4' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+        <encoding attr='color' field='[none:abc_class:nk]' type='palette'>
+          <map to='#2a78d6'>
+            <bucket>&quot;A&quot;</bucket>
+          </map>
+          <map to='#9ec5f4'>
+            <bucket>&quot;B&quot;</bucket>
+          </map>
+          <map to='#b4b2a9'>
+            <bucket>&quot;C&quot;</bucket>
+          </map>
+        </encoding>
+        </style-rule>
+      </style>
     </datasource>
   </datasources>
   <worksheets>
-    <worksheet name='Late rate by shipping mode'>
+    <worksheet name='Late rate by shipping mode: broken promises'>
       <layout-options>
         <title>
           <formatted-text>
-            <run bold='true' fontsize='12'>Late rate by shipping mode</run>
+            <run bold='true' fontcolor='#1f2933' fontsize='11'>Late rate by shipping mode: </run><run bold='true' fontcolor='#e34948' fontsize='11'>broken promises</run>
           </formatted-text>
         </title>
       </layout-options>
       <table>
         <view>
           <datasources>
-            <datasource caption='Mode Summary' name='federated.mode' />
+            <datasource caption='Late Rate by Mode' name='federated.late' />
           </datasources>
-          <datasource-dependencies datasource='federated.mode'>
-            <column datatype='real' default-format='p0%' caption='Late rate' name='[late_rate]' role='measure' type='quantitative' />
-            <column datatype='string' caption='Shipping mode' name='[mode]' role='dimension' type='nominal' />
+          <datasource-dependencies datasource='federated.late'>
+            <column caption='Late rate' datatype='real' default-format='p0%' name='[late_rate]' role='measure' type='quantitative' />
+            <column caption='Shipping mode' datatype='string' name='[mode]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[order]' role='measure' type='quantitative' />
+            <column datatype='string' name='[status]' role='dimension' type='nominal' />
             <column-instance column='[mode]' derivation='None' name='[none:mode:nk]' pivot='key' type='nominal' />
             <column-instance column='[late_rate]' derivation='Sum' name='[sum:late_rate:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[status]' derivation='None' name='[none:status:nk]' pivot='key' type='nominal' />
+            <column-instance column='[order]' derivation='Sum' name='[sum:order:qk]' pivot='key' type='quantitative' />
           </datasource-dependencies>
+          <sort class='computed' column='[federated.late].[none:mode:nk]' direction='ASC' using='[federated.late].[sum:order:qk]' />
           <aggregation value='true' />
         </view>
-        <style />
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-size' value='9' />
+            <format attr='color' value='#1f2933' />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option='selection-relaxation-allow'>
             <view>
@@ -776,24 +997,26 @@
             </view>
             <mark class='Bar' />
             <encodings>
-              <text column='[federated.mode].[sum:late_rate:qk]' />
+              <color column='[federated.late].[none:status:nk]' />
+              <text column='[federated.late].[sum:late_rate:qk]' />
             </encodings>
             <style>
               <style-rule element='mark'>
                 <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
               </style-rule>
             </style>
           </pane>
         </panes>
-        <rows>[federated.mode].[sum:late_rate:qk]</rows>
-        <cols>[federated.mode].[none:mode:nk]</cols>
+        <rows>[federated.late].[sum:late_rate:qk]</rows>
+        <cols>[federated.late].[none:mode:nk]</cols>
       </table>
     </worksheet>
-    <worksheet name='Promised vs average actual delivery days'>
+    <worksheet name='Delivery days: promised vs what it took (average)'>
       <layout-options>
         <title>
           <formatted-text>
-            <run bold='true' fontsize='12'>Promised vs average actual delivery days</run>
+            <run bold='true' fontcolor='#1f2933' fontsize='11'>Delivery days: </run><run bold='true' fontcolor='#8c8a82' fontsize='11'>promised</run><run bold='true' fontcolor='#1f2933' fontsize='11'> vs what it </run><run bold='true' fontcolor='#2a78d6' fontsize='11'>took (average)</run>
           </formatted-text>
         </title>
       </layout-options>
@@ -803,16 +1026,32 @@
             <datasource caption='Promised vs Actual Days' name='federated.days' />
           </datasources>
           <datasource-dependencies datasource='federated.days'>
-            <column datatype='real' default-format='n0.0' caption='Days' name='[days]' role='measure' type='quantitative' />
-            <column datatype='string' caption='Measure' name='[measure]' role='dimension' type='nominal' />
-            <column datatype='string' caption='Shipping mode' name='[mode]' role='dimension' type='nominal' />
+            <column caption='Days' datatype='real' default-format='n0.0' name='[days]' role='measure' type='quantitative' />
+            <column caption='Shipping mode' datatype='string' name='[mode]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[order]' role='measure' type='quantitative' />
+            <column caption='Series' datatype='string' name='[series]' role='dimension' type='nominal' />
             <column-instance column='[mode]' derivation='None' name='[none:mode:nk]' pivot='key' type='nominal' />
-            <column-instance column='[measure]' derivation='None' name='[none:measure:nk]' pivot='key' type='nominal' />
+            <column-instance column='[series]' derivation='None' name='[none:series:nk]' pivot='key' type='nominal' />
             <column-instance column='[days]' derivation='Sum' name='[sum:days:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[order]' derivation='Sum' name='[sum:order:qk]' pivot='key' type='quantitative' />
           </datasource-dependencies>
+          <sort class='computed' column='[federated.days].[none:mode:nk]' direction='ASC' using='[federated.days].[sum:order:qk]' />
           <aggregation value='true' />
         </view>
-        <style />
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-size' value='9' />
+            <format attr='color' value='#1f2933' />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option='selection-relaxation-allow'>
             <view>
@@ -820,25 +1059,26 @@
             </view>
             <mark class='Bar' />
             <encodings>
-              <color column='[federated.days].[none:measure:nk]' />
+              <color column='[federated.days].[none:series:nk]' />
               <text column='[federated.days].[sum:days:qk]' />
             </encodings>
             <style>
               <style-rule element='mark'>
                 <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
               </style-rule>
             </style>
           </pane>
         </panes>
         <rows>[federated.days].[sum:days:qk]</rows>
-        <cols>([federated.days].[none:mode:nk] / [federated.days].[none:measure:nk])</cols>
+        <cols>([federated.days].[none:mode:nk] / [federated.days].[none:series:nk])</cols>
       </table>
     </worksheet>
     <worksheet name='Late rate by market: the same everywhere'>
       <layout-options>
         <title>
           <formatted-text>
-            <run bold='true' fontsize='12'>Late rate by market: the same everywhere</run>
+            <run bold='true' fontcolor='#1f2933' fontsize='11'>Late rate by market: the same everywhere</run>
           </formatted-text>
         </title>
       </layout-options>
@@ -848,14 +1088,28 @@
             <datasource caption='Late Rate by Market' name='federated.mkt' />
           </datasources>
           <datasource-dependencies datasource='federated.mkt'>
-            <column datatype='real' default-format='p0.0%' caption='Late rate' name='[late_rate]' role='measure' type='quantitative' />
-            <column datatype='string' caption='Market' name='[market]' role='dimension' type='nominal' />
+            <column caption='Late rate' datatype='real' default-format='p0%' name='[late_rate]' role='measure' type='quantitative' />
+            <column caption='Market' datatype='string' name='[market]' role='dimension' type='nominal' />
             <column-instance column='[late_rate]' derivation='Sum' name='[sum:late_rate:qk]' pivot='key' type='quantitative' />
             <column-instance column='[market]' derivation='None' name='[none:market:nk]' pivot='key' type='nominal' />
           </datasource-dependencies>
+          <sort class='computed' column='[federated.mkt].[none:market:nk]' direction='DESC' using='[federated.mkt].[sum:late_rate:qk]' />
           <aggregation value='true' />
         </view>
-        <style />
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-size' value='9' />
+            <format attr='color' value='#1f2933' />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option='selection-relaxation-allow'>
             <view>
@@ -867,7 +1121,9 @@
             </encodings>
             <style>
               <style-rule element='mark'>
+                <format attr='mark-color' value='#b4b2a9' />
                 <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
               </style-rule>
             </style>
           </pane>
@@ -880,7 +1136,7 @@
       <layout-options>
         <title>
           <formatted-text>
-            <run bold='true' fontsize='12'>Late rate by month: flat for 33 months</run>
+            <run bold='true' fontcolor='#1f2933' fontsize='11'>Late rate by month: flat for 33 months</run>
           </formatted-text>
         </title>
       </layout-options>
@@ -890,50 +1146,85 @@
             <datasource caption='Late Rate by Month' name='federated.month' />
           </datasources>
           <datasource-dependencies datasource='federated.month'>
-            <column datatype='date' caption='Month' name='[date]' role='dimension' type='ordinal' />
-            <column datatype='real' default-format='p0%' caption='Late rate' name='[late_rate]' role='measure' type='quantitative' />
-            <column-instance column='[date]' derivation='Day-Trunc' name='[tdy:date:qk]' pivot='key' type='quantitative' />
+            <column caption='Order month' datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption='Late rate' datatype='real' default-format='p0%' name='[late_rate]' role='measure' type='quantitative' />
+            <column-instance column='[date]' derivation='Month-Trunc' name='[tmn:date:qk]' pivot='key' type='quantitative' />
             <column-instance column='[late_rate]' derivation='Sum' name='[sum:late_rate:qk]' pivot='key' type='quantitative' />
           </datasource-dependencies>
           <aggregation value='true' />
         </view>
-        <style />
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-size' value='9' />
+            <format attr='color' value='#1f2933' />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option='selection-relaxation-allow'>
             <view>
               <breakdown value='auto' />
             </view>
             <mark class='Line' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-color' value='#e34948' />
+                <format attr='size' value='1.5' />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows>[federated.month].[sum:late_rate:qk]</rows>
-        <cols>[federated.month].[tdy:date:qk]</cols>
+        <cols>[federated.month].[tmn:date:qk]</cols>
       </table>
     </worksheet>
-    <worksheet name='Actual delivery days by mode (share of orders)'>
+    <worksheet name='Actual delivery days: Second Class = Standard Class'>
       <layout-options>
         <title>
           <formatted-text>
-            <run bold='true' fontsize='12'>Actual delivery days by mode (share of orders)</run>
+            <run bold='true' fontcolor='#1f2933' fontsize='11'>Actual delivery days: </run><run bold='true' fontcolor='#eb6834' fontsize='11'>Second Class</run><run bold='true' fontcolor='#1f2933' fontsize='11'> = </run><run bold='true' fontcolor='#2a78d6' fontsize='11'>Standard Class</run>
           </formatted-text>
         </title>
       </layout-options>
       <table>
         <view>
           <datasources>
-            <datasource caption='Actual Days Distribution' name='federated.dist' />
+            <datasource caption='Second vs Standard' name='federated.dist' />
           </datasources>
           <datasource-dependencies datasource='federated.dist'>
-            <column datatype='string' caption='Actual days' name='[actual_days]' role='dimension' type='nominal' />
-            <column datatype='string' caption='Shipping mode' name='[mode]' role='dimension' type='nominal' />
-            <column datatype='real' default-format='p0%' caption='Share of orders' name='[share_within_mode]' role='measure' type='quantitative' />
+            <column caption='Actual delivery days' datatype='string' name='[days]' role='dimension' type='nominal' />
+            <column caption='Mode' datatype='string' name='[mode]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[order]' role='measure' type='quantitative' />
+            <column caption='Share of orders' datatype='real' default-format='p0%' name='[share_within_mode]' role='measure' type='quantitative' />
+            <column-instance column='[days]' derivation='None' name='[none:days:nk]' pivot='key' type='nominal' />
             <column-instance column='[mode]' derivation='None' name='[none:mode:nk]' pivot='key' type='nominal' />
-            <column-instance column='[actual_days]' derivation='None' name='[none:actual_days:nk]' pivot='key' type='nominal' />
             <column-instance column='[share_within_mode]' derivation='Sum' name='[sum:share_within_mode:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[order]' derivation='Sum' name='[sum:order:qk]' pivot='key' type='quantitative' />
           </datasource-dependencies>
+          <sort class='computed' column='[federated.dist].[none:days:nk]' direction='ASC' using='[federated.dist].[sum:order:qk]' />
           <aggregation value='true' />
         </view>
-        <style />
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-size' value='9' />
+            <format attr='color' value='#1f2933' />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option='selection-relaxation-allow'>
             <view>
@@ -946,14 +1237,14 @@
           </pane>
         </panes>
         <rows>[federated.dist].[sum:share_within_mode:qk]</rows>
-        <cols>([federated.dist].[none:mode:nk] / [federated.dist].[none:actual_days:nk])</cols>
+        <cols>([federated.dist].[none:days:nk] / [federated.dist].[none:mode:nk])</cols>
       </table>
     </worksheet>
-    <worksheet name='On-time rate at each possible promise'>
+    <worksheet name='On-time rate by promised days: Same Day · First · Second = Standard'>
       <layout-options>
         <title>
           <formatted-text>
-            <run bold='true' fontsize='12'>On-time rate at each possible promise</run>
+            <run bold='true' fontcolor='#1f2933' fontsize='11'>On-time rate by promised days: </run><run bold='true' fontcolor='#1baf7a' fontsize='11'>Same Day</run><run bold='true' fontcolor='#1f2933' fontsize='11'> · </run><run bold='true' fontcolor='#6250d6' fontsize='11'>First</run><run bold='true' fontcolor='#1f2933' fontsize='11'> · </run><run bold='true' fontcolor='#eb6834' fontsize='11'>Second</run><run bold='true' fontcolor='#1f2933' fontsize='11'> = </run><run bold='true' fontcolor='#2a78d6' fontsize='11'>Standard</run>
           </formatted-text>
         </title>
       </layout-options>
@@ -963,16 +1254,92 @@
             <datasource caption='Promise Curve' name='federated.promise' />
           </datasources>
           <datasource-dependencies datasource='federated.promise'>
-            <column datatype='string' caption='Shipping mode' name='[mode]' role='dimension' type='nominal' />
-            <column datatype='real' default-format='p0%' caption='On-time rate' name='[on_time_rate]' role='measure' type='quantitative' />
-            <column datatype='string' caption='Promise' name='[promise]' role='dimension' type='nominal' />
-            <column-instance column='[mode]' derivation='None' name='[none:mode:nk]' pivot='key' type='nominal' />
+            <column caption='Mode' datatype='string' name='[mode]' role='dimension' type='nominal' />
+            <column caption='On-time rate' datatype='real' default-format='p0%' name='[on_time_rate]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[order]' role='measure' type='quantitative' />
+            <column caption='Promised days' datatype='integer' name='[promise]' role='measure' type='quantitative' />
             <column-instance column='[promise]' derivation='None' name='[none:promise:nk]' pivot='key' type='nominal' />
             <column-instance column='[on_time_rate]' derivation='Sum' name='[sum:on_time_rate:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[mode]' derivation='None' name='[none:mode:nk]' pivot='key' type='nominal' />
+            <column-instance column='[order]' derivation='Sum' name='[sum:order:qk]' pivot='key' type='quantitative' />
           </datasource-dependencies>
+          <sort class='computed' column='[federated.promise].[none:promise:nk]' direction='ASC' using='[federated.promise].[sum:order:qk]' />
           <aggregation value='true' />
         </view>
-        <style />
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-size' value='9' />
+            <format attr='color' value='#1f2933' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.promise].[none:mode:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='size' value='1.5' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.promise].[sum:on_time_rate:qk]</rows>
+        <cols>[federated.promise].[none:promise:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='On-time rate: current vs realistic promise'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#1f2933' fontsize='11'>On-time rate: </run><run bold='true' fontcolor='#8c8a82' fontsize='11'>current</run><run bold='true' fontcolor='#1f2933' fontsize='11'> vs </run><run bold='true' fontcolor='#2a78d6' fontsize='11'>realistic promise</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Current vs Planned' name='federated.plan' />
+          </datasources>
+          <datasource-dependencies datasource='federated.plan'>
+            <column caption='Shipping mode' datatype='string' name='[mode]' role='dimension' type='nominal' />
+            <column caption='On-time rate' datatype='real' default-format='p0%' name='[on_time]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[order]' role='measure' type='quantitative' />
+            <column caption='Promise' datatype='string' name='[series]' role='dimension' type='nominal' />
+            <column-instance column='[mode]' derivation='None' name='[none:mode:nk]' pivot='key' type='nominal' />
+            <column-instance column='[series]' derivation='None' name='[none:series:nk]' pivot='key' type='nominal' />
+            <column-instance column='[on_time]' derivation='Sum' name='[sum:on_time:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[order]' derivation='Sum' name='[sum:order:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <sort class='computed' column='[federated.plan].[none:mode:nk]' direction='ASC' using='[federated.plan].[sum:order:qk]' />
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-size' value='9' />
+            <format attr='color' value='#1f2933' />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option='selection-relaxation-allow'>
             <view>
@@ -980,25 +1347,26 @@
             </view>
             <mark class='Bar' />
             <encodings>
-              <color column='[federated.promise].[none:mode:nk]' />
-              <text column='[federated.promise].[sum:on_time_rate:qk]' />
+              <color column='[federated.plan].[none:series:nk]' />
+              <text column='[federated.plan].[sum:on_time:qk]' />
             </encodings>
             <style>
               <style-rule element='mark'>
                 <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
               </style-rule>
             </style>
           </pane>
         </panes>
-        <rows>[federated.promise].[sum:on_time_rate:qk]</rows>
-        <cols>([federated.promise].[none:mode:nk] / [federated.promise].[none:promise:nk])</cols>
+        <rows>[federated.plan].[sum:on_time:qk]</rows>
+        <cols>([federated.plan].[none:mode:nk] / [federated.plan].[none:series:nk])</cols>
       </table>
     </worksheet>
-    <worksheet name='ABC: share of sales by class'>
+    <worksheet name='ABC: share of sales by product class'>
       <layout-options>
         <title>
           <formatted-text>
-            <run bold='true' fontsize='12'>ABC: share of sales by class</run>
+            <run bold='true' fontcolor='#1f2933' fontsize='11'>ABC: share of sales by product class</run>
           </formatted-text>
         </title>
       </layout-options>
@@ -1008,14 +1376,29 @@
             <datasource caption='ABC Summary' name='federated.abc' />
           </datasources>
           <datasource-dependencies datasource='federated.abc'>
-            <column datatype='string' caption='Class' name='[label]' role='dimension' type='nominal' />
-            <column datatype='real' default-format='p0%' caption='Share of sales' name='[share_of_sales]' role='measure' type='quantitative' />
+            <column datatype='string' name='[abc_class]' role='dimension' type='nominal' />
+            <column caption='Class' datatype='string' name='[label]' role='dimension' type='nominal' />
+            <column caption='Share of sales' datatype='real' default-format='p0%' name='[share_of_sales]' role='measure' type='quantitative' />
             <column-instance column='[share_of_sales]' derivation='Sum' name='[sum:share_of_sales:qk]' pivot='key' type='quantitative' />
             <column-instance column='[label]' derivation='None' name='[none:label:nk]' pivot='key' type='nominal' />
+            <column-instance column='[abc_class]' derivation='None' name='[none:abc_class:nk]' pivot='key' type='nominal' />
           </datasource-dependencies>
           <aggregation value='true' />
         </view>
-        <style />
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-size' value='9' />
+            <format attr='color' value='#1f2933' />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option='selection-relaxation-allow'>
             <view>
@@ -1023,11 +1406,13 @@
             </view>
             <mark class='Bar' />
             <encodings>
+              <color column='[federated.abc].[none:abc_class:nk]' />
               <text column='[federated.abc].[sum:share_of_sales:qk]' />
             </encodings>
             <style>
               <style-rule element='mark'>
                 <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
               </style-rule>
             </style>
           </pane>
@@ -1040,26 +1425,26 @@
   <dashboards>
     <dashboard name='1 Delivery Performance'>
       <style />
-      <size maxheight='900' maxwidth='1400' minheight='900' minwidth='1400' />
+      <size maxheight='820' maxwidth='1200' minheight='820' minwidth='1200' />
       <zones>
-        <zone h='100000' id='108' type-v2='layout-basic' w='100000' x='0' y='0'><zone h='100000' id='107' param='vert' type-v2='layout-flow' w='100000' x='0' y='0'><zone h='9000' id='100' type-v2='text' w='100000' x='0' y='0'><formatted-text><run bold='true' fontsize='16'>DataCo: why 57% of orders arrive late</run><run>Æ&#10;</run><run fontcolor='#52514e' fontsize='10'>54,854 shipped orders, Jan 2015 - Sep 2017. Lateness depends on the shipping mode's promise, not on market or month: First Class promises 1 day and always takes 2; Second Class promises 2 but delivers like Standard (2-6 days).</run></formatted-text></zone><zone h='45500' id='103' param='horz' type-v2='layout-flow' w='100000' x='0' y='9000'><zone h='45500' id='101' name='Late rate by shipping mode' w='50000' x='0' y='9000' /><zone h='45500' id='102' name='Promised vs average actual delivery days' w='50000' x='50000' y='9000' /></zone><zone h='45500' id='106' param='horz' type-v2='layout-flow' w='100000' x='0' y='54500'><zone h='45500' id='104' name='Late rate by market: the same everywhere' w='40000' x='0' y='54500' /><zone h='45500' id='105' name='Late rate by month: flat for 33 months' w='60000' x='40000' y='54500' /></zone></zone></zone>
+        <zone h='100000' id='114' type-v2='layout-basic' w='100000' x='0' y='0'><zone h='100000' id='115' param='vert' type-v2='layout-flow' w='100000' x='0' y='0'><zone h='9500' id='101' type-v2='text' w='100000' x='0' y='0'><formatted-text><run bold='true' fontcolor='#1f2933' fontsize='18'>DataCo: why 57% of orders arrive late</run><run>Æ&#10;</run><run fontcolor='#5f6670' fontsize='11'>Lateness comes from the delivery promise, not from where or when orders ship.</run></formatted-text><zone-style><format attr='margin' value='4' /></zone-style></zone><zone h='14000' id='106' param='horz' type-v2='layout-flow' w='100000' x='0' y='9500'><zone h='14000' id='102' type-v2='text' w='25000' x='0' y='9500'><formatted-text><run bold='true' fontcolor='#e34948' fontsize='22'>57%</run><run>Æ&#10;</run><run fontcolor='#5f6670' fontsize='9'>of shipped orders arrive late</run></formatted-text><zone-style><format attr='border-color' value='#dfe3e8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='6' /><format attr='background-color' value='#f4f6f9' /></zone-style></zone><zone h='14000' id='103' type-v2='text' w='25000' x='25000' y='9500'><formatted-text><run bold='true' fontcolor='#e34948' fontsize='22'>100%</run><run>Æ&#10;</run><run fontcolor='#5f6670' fontsize='9'>First Class late: promises 1 day, takes 2</run></formatted-text><zone-style><format attr='border-color' value='#dfe3e8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='6' /><format attr='background-color' value='#f4f6f9' /></zone-style></zone><zone h='14000' id='104' type-v2='text' w='25000' x='50000' y='9500'><formatted-text><run bold='true' fontcolor='#1f2933' fontsize='22'>2–6 days</run><run>Æ&#10;</run><run fontcolor='#5f6670' fontsize='9'>Second and Standard: same delivery spread</run></formatted-text><zone-style><format attr='border-color' value='#dfe3e8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='6' /><format attr='background-color' value='#f4f6f9' /></zone-style></zone><zone h='14000' id='105' type-v2='text' w='25000' x='75000' y='9500'><formatted-text><run bold='true' fontcolor='#1f2933' fontsize='22'>0.50</run><run>Æ&#10;</run><run fontcolor='#5f6670' fontsize='9'>AUC from market, customer, timing (coin flip)</run></formatted-text><zone-style><format attr='border-color' value='#dfe3e8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='6' /><format attr='background-color' value='#f4f6f9' /></zone-style></zone></zone><zone h='39189' id='109' param='horz' type-v2='layout-flow' w='100000' x='0' y='23500'><zone h='39189' id='107' name='Late rate by shipping mode: broken promises' w='50000' x='0' y='23500'><zone-style><format attr='margin' value='8' /></zone-style></zone><zone h='39189' id='108' name='Delivery days: promised vs what it took (average)' w='50000' x='50000' y='23500'><zone-style><format attr='margin' value='8' /></zone-style></zone></zone><zone h='33311' id='112' param='horz' type-v2='layout-flow' w='100000' x='0' y='62689'><zone h='33311' id='110' name='Late rate by market: the same everywhere' w='40000' x='0' y='62689'><zone-style><format attr='margin' value='8' /></zone-style></zone><zone h='33311' id='111' name='Late rate by month: flat for 33 months' w='60000' x='40000' y='62689'><zone-style><format attr='margin' value='8' /></zone-style></zone></zone><zone h='4000' id='113' type-v2='text' w='100000' x='0' y='96000'><formatted-text><run fontcolor='#5f6670' fontsize='8'>Source: DataCo Smart Supply Chain (Constante et al., 2019, Mendeley Data, CC BY 4.0); 54,854 shipped orders, Jan 2015 – Sep 2017, personal fields removed.  ·  Xuerui Zhang · github.com/xuerui-geo/supply-chain-delivery-analytics</run></formatted-text><zone-style><format attr='margin' value='4' /></zone-style></zone></zone></zone>
       </zones>
     </dashboard>
     <dashboard name='2 Fixing the Promise'>
       <style />
-      <size maxheight='900' maxwidth='1400' minheight='900' minwidth='1400' />
+      <size maxheight='820' maxwidth='1200' minheight='820' minwidth='1200' />
       <zones>
-        <zone h='100000' id='116' type-v2='layout-basic' w='100000' x='0' y='0'><zone h='100000' id='115' param='vert' type-v2='layout-flow' w='100000' x='0' y='0'><zone h='9000' id='109' type-v2='text' w='100000' x='0' y='0'><formatted-text><run bold='true' fontsize='16'>Fixing the promise, and what to stock</run><run>Æ&#10;</run><run fontcolor='#52514e' fontsize='10'>Re-setting promises to what each mode can keep (Same Day 1, First 2, Second 4, Standard 6 days) lifts on-time delivery from 43% to 92% and cuts late orders from 952 to 129 a month. 7 products are 82% of sales (class A).</run></formatted-text></zone><zone h='45500' id='111' param='horz' type-v2='layout-flow' w='100000' x='0' y='9000'><zone h='45500' id='110' name='Actual delivery days by mode (share of orders)' w='100000' x='0' y='9000' /></zone><zone h='45500' id='114' param='horz' type-v2='layout-flow' w='100000' x='0' y='54500'><zone h='45500' id='112' name='On-time rate at each possible promise' w='65000' x='0' y='54500' /><zone h='45500' id='113' name='ABC: share of sales by class' w='35000' x='65000' y='54500' /></zone></zone></zone>
+        <zone h='100000' id='114' type-v2='layout-basic' w='100000' x='0' y='0'><zone h='100000' id='115' param='vert' type-v2='layout-flow' w='100000' x='0' y='0'><zone h='9500' id='101' type-v2='text' w='100000' x='0' y='0'><formatted-text><run bold='true' fontcolor='#1f2933' fontsize='18'>Fix the promise, and stock what sells</run><run>Æ&#10;</run><run fontcolor='#5f6670' fontsize='11'>Promising what each mode can keep (Same Day 1, First 2, Second 4, Standard 6 days) nearly removes late orders.</run></formatted-text><zone-style><format attr='margin' value='4' /></zone-style></zone><zone h='14000' id='106' param='horz' type-v2='layout-flow' w='100000' x='0' y='9500'><zone h='14000' id='102' type-v2='text' w='25000' x='0' y='9500'><formatted-text><run bold='true' fontcolor='#2a78d6' fontsize='22'>43% → 92%</run><run>Æ&#10;</run><run fontcolor='#5f6670' fontsize='9'>on-time delivery, current vs realistic promise</run></formatted-text><zone-style><format attr='border-color' value='#dfe3e8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='6' /><format attr='background-color' value='#f4f6f9' /></zone-style></zone><zone h='14000' id='103' type-v2='text' w='25000' x='25000' y='9500'><formatted-text><run bold='true' fontcolor='#2a78d6' fontsize='22'>952 → 129</run><run>Æ&#10;</run><run fontcolor='#5f6670' fontsize='9'>late orders per month</run></formatted-text><zone-style><format attr='border-color' value='#dfe3e8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='6' /><format attr='background-color' value='#f4f6f9' /></zone-style></zone><zone h='14000' id='104' type-v2='text' w='25000' x='50000' y='9500'><formatted-text><run bold='true' fontcolor='#1f2933' fontsize='22'>7 products</run><run>Æ&#10;</run><run fontcolor='#5f6670' fontsize='9'>= 82% of sales (class A)</run></formatted-text><zone-style><format attr='border-color' value='#dfe3e8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='6' /><format attr='background-color' value='#f4f6f9' /></zone-style></zone><zone h='14000' id='105' type-v2='text' w='25000' x='75000' y='9500'><formatted-text><run bold='true' fontcolor='#1f2933' fontsize='22'>20–97 units</run><run>Æ&#10;</run><run fontcolor='#5f6670' fontsize='9'>safety stock, top 9 products (2-wk lead time)</run></formatted-text><zone-style><format attr='border-color' value='#dfe3e8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='6' /><format attr='background-color' value='#f4f6f9' /></zone-style></zone></zone><zone h='36250' id='109' param='horz' type-v2='layout-flow' w='100000' x='0' y='23500'><zone h='36250' id='107' name='Actual delivery days: Second Class = Standard Class' w='50000' x='0' y='23500'><zone-style><format attr='margin' value='8' /></zone-style></zone><zone h='36250' id='108' name='On-time rate by promised days: Same Day · First · Second = Standard' w='50000' x='50000' y='23500'><zone-style><format attr='margin' value='8' /></zone-style></zone></zone><zone h='36250' id='112' param='horz' type-v2='layout-flow' w='100000' x='0' y='59750'><zone h='36250' id='110' name='On-time rate: current vs realistic promise' w='55000' x='0' y='59750'><zone-style><format attr='margin' value='8' /></zone-style></zone><zone h='36250' id='111' name='ABC: share of sales by product class' w='45000' x='55000' y='59750'><zone-style><format attr='margin' value='8' /></zone-style></zone></zone><zone h='4000' id='113' type-v2='text' w='100000' x='0' y='96000'><formatted-text><run fontcolor='#5f6670' fontsize='8'>Source: DataCo Smart Supply Chain (Constante et al., 2019, Mendeley Data, CC BY 4.0); 54,854 shipped orders, Jan 2015 – Sep 2017, personal fields removed.  ·  Xuerui Zhang · github.com/xuerui-geo/supply-chain-delivery-analytics</run></formatted-text><zone-style><format attr='margin' value='4' /></zone-style></zone></zone></zone>
       </zones>
     </dashboard>
   </dashboards>
   <windows source-height='30'>
     <window class='dashboard' maximized='true' name='1 Delivery Performance'>
       <viewpoints>
-        <viewpoint name='Late rate by shipping mode'>
+        <viewpoint name='Late rate by shipping mode: broken promises'>
           <zoom type='entire-view' />
         </viewpoint>
-        <viewpoint name='Promised vs average actual delivery days'>
+        <viewpoint name='Delivery days: promised vs what it took (average)'>
           <zoom type='entire-view' />
         </viewpoint>
         <viewpoint name='Late rate by market: the same everywhere'>
@@ -1073,19 +1458,22 @@
     </window>
     <window class='dashboard' maximized='true' name='2 Fixing the Promise'>
       <viewpoints>
-        <viewpoint name='Actual delivery days by mode (share of orders)'>
+        <viewpoint name='Actual delivery days: Second Class = Standard Class'>
           <zoom type='entire-view' />
         </viewpoint>
-        <viewpoint name='On-time rate at each possible promise'>
+        <viewpoint name='On-time rate by promised days: Same Day · First · Second = Standard'>
           <zoom type='entire-view' />
         </viewpoint>
-        <viewpoint name='ABC: share of sales by class'>
+        <viewpoint name='On-time rate: current vs realistic promise'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='ABC: share of sales by product class'>
           <zoom type='entire-view' />
         </viewpoint>
       </viewpoints>
       <active id='-1' />
     </window>
-    <window class='worksheet' hidden='true' name='Late rate by shipping mode'>
+    <window class='worksheet' hidden='true' name='Late rate by shipping mode: broken promises'>
       <cards>
         <edge name='left'>
           <strip size='160'>
@@ -1107,7 +1495,7 @@
         </edge>
       </cards>
     </window>
-    <window class='worksheet' hidden='true' name='Promised vs average actual delivery days'>
+    <window class='worksheet' hidden='true' name='Delivery days: promised vs what it took (average)'>
       <cards>
         <edge name='left'>
           <strip size='160'>
@@ -1173,7 +1561,7 @@
         </edge>
       </cards>
     </window>
-    <window class='worksheet' hidden='true' name='Actual delivery days by mode (share of orders)'>
+    <window class='worksheet' hidden='true' name='Actual delivery days: Second Class = Standard Class'>
       <cards>
         <edge name='left'>
           <strip size='160'>
@@ -1195,7 +1583,7 @@
         </edge>
       </cards>
     </window>
-    <window class='worksheet' hidden='true' name='On-time rate at each possible promise'>
+    <window class='worksheet' hidden='true' name='On-time rate by promised days: Same Day · First · Second = Standard'>
       <cards>
         <edge name='left'>
           <strip size='160'>
@@ -1217,7 +1605,29 @@
         </edge>
       </cards>
     </window>
-    <window class='worksheet' hidden='true' name='ABC: share of sales by class'>
+    <window class='worksheet' hidden='true' name='On-time rate: current vs realistic promise'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name='ABC: share of sales by product class'>
       <cards>
         <edge name='left'>
           <strip size='160'>

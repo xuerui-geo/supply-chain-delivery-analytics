@@ -1,29 +1,29 @@
-mode,promise,on_time_rate
-2 First Class,0 days,0.0
-2 First Class,1 days,0.0
-2 First Class,2 days,1.0
-2 First Class,3 days,1.0
-2 First Class,4 days,1.0
-2 First Class,5 days,1.0
-2 First Class,6 days,1.0
-1 Same Day,0 days,0.5220910623946037
-1 Same Day,1 days,1.0
-1 Same Day,2 days,1.0
-1 Same Day,3 days,1.0
-1 Same Day,4 days,1.0
-1 Same Day,5 days,1.0
-1 Same Day,6 days,1.0
-3 Second Class,0 days,0.0
-3 Second Class,1 days,0.0
-3 Second Class,2 days,0.2005808506651677
-3 Second Class,3 days,0.3984448191868091
-3 Second Class,4 days,0.6001498969458497
-3 Second Class,5 days,0.7996065205171444
-3 Second Class,6 days,1.0
-4 Standard Class,0 days,0.0
-4 Standard Class,1 days,0.0
-4 Standard Class,2 days,0.20203373317907813
-4 Standard Class,3 days,0.401905863727699
-4 Standard Class,4 days,0.6013822078791938
-4 Standard Class,5 days,0.7996711928393108
-4 Standard Class,6 days,1.0
+mode,promise,order,on_time_rate
+First Class,0,0,0.0
+First Class,1,1,0.0
+First Class,2,2,1.0
+First Class,3,3,1.0
+First Class,4,4,1.0
+First Class,5,5,1.0
+First Class,6,6,1.0
+Same Day,0,0,0.5220910623946037
+Same Day,1,1,1.0
+Same Day,2,2,1.0
+Same Day,3,3,1.0
+Same Day,4,4,1.0
+Same Day,5,5,1.0
+Same Day,6,6,1.0
+Second Class,0,0,0.0
+Second Class,1,1,0.0
+Second Class,2,2,0.2005808506651677
+Second Class,3,3,0.3984448191868091
+Second Class,4,4,0.6001498969458497
+Second Class,5,5,0.7996065205171444
+Second Class,6,6,1.0
+Standard Class,0,0,0.0
+Standard Class,1,1,0.0
+Standard Class,2,2,0.20203373317907813
+Standard Class,3,3,0.401905863727699
+Standard Class,4,4,0.6013822078791938
+Standard Class,5,5,0.7996711928393108
+Standard Class,6,6,1.0

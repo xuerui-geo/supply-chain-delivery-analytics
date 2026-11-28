@@ -1,0 +1,5 @@
+mode,order,late_rate,status
+Same Day,1,0.478,Other
+First Class,2,1.0,Broken promise
+Second Class,3,0.799,Broken promise
+Standard Class,4,0.399,Other
